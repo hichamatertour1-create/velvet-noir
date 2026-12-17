@@ -59,21 +59,19 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
           {NAV_LINKS.map((link, i) => (
-            <motion.link
+            <Link
               key={link.href}
               href={link.href}
               className="relative py-2 text-sm font-medium text-pearl-muted hover:text-velvet-light transition-colors"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 + i * 0.05 }}
             >
               {link.label}
               <motion.span
                 className="absolute bottom-0 left-0 right-0 h-0.5 bg-velvet scale-x-0 origin-left"
+                initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
+                transition={{ duration: 0.4, delay: 0.1 + i * 0.05, ease: "easeOut" }}
               />
-            </motion.link>
+            </Link>
           ))}
         </nav>
 
@@ -169,17 +167,14 @@ export function Header() {
             </div>
             <nav className="flex-1 px-6 py-8 space-y-4">
               {NAV_LINKS.map((link, i) => (
-                <motion.link
+                <Link
                   key={link.href}
                   href={link.href}
                   className="block py-3 text-lg font-medium text-pearl-muted hover:text-velvet-light transition-colors border-b border-border/50"
                   onClick={() => setMobileMenuOpen(false)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}
                 >
                   {link.label}
-                </motion.link>
+                </Link>
               ))}
             </nav>
             <div className="px-6 pb-8 space-y-3">

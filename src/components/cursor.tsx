@@ -218,47 +218,6 @@ export function Cursor() {
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
       />
 
-      <style jsx>{`
-        .cursor-dot {
-          position: fixed;
-          top: 0;
-          left: 0;
-          pointer-events: none;
-          z-index: 300;
-          mix-blend-mode: difference;
-          will-change: transform;
-          border-radius: 50%;
-          background: var(--color-pearl);
-          width: 6px;
-          height: 6px;
-          transition: transform 0.1s ease-out;
-        }
-        .cursor-ring {
-          position: fixed;
-          top: 0;
-          left: 0;
-          pointer-events: none;
-          z-index: 299;
-          mix-blend-mode: difference;
-          will-change: transform, border-color;
-          border-radius: 50%;
-          border: 1px solid rgba(232, 213, 183, 0.4);
-          width: 44px;
-          height: 44px;
-          transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
-        }
-        .cursor-ring[data-hover="true"] {
-          width: 72px;
-          height: 72px;
-          border-color: var(--color-velvet);
-        }
-        .cursor-ring[data-clicking="true"] {
-          border-color: var(--color-champagne);
-        }
-        @media (hover: none), (max-width: 900px) {
-          .cursor-dot, .cursor-ring { display: none; }
-        }
-      `}</style>
     </>
   );
 }

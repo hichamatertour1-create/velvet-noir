@@ -1,15 +1,11 @@
-import { Metadata } from "next";
+﻿"use client";
+
 import { motion } from "framer-motion";
 import { ChevronDown, Filter, X } from "lucide-react";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { products, categories } from "@/lib/products";
 import { formatPrice } from "@/lib/utils";
-
-export const metadata: Metadata = {
-  title: "Shop All",
-  description: "Browse our complete collection of luxury women's fashion. Dresses, tops, outerwear, accessories, and more.",
-};
 
 const SORT_OPTIONS = [
   { value: "featured", label: "Featured" },
@@ -108,7 +104,7 @@ export default function ShopPage() {
                         style={{ backgroundColor: color.value }}
                         title={color.name}
                       >
-                        <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 text-[10px] font-bold text-pearl">✓</span>
+                        <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 text-[10px] font-bold text-pearl">âœ“</span>
                       </button>
                     ))}
                   </div>

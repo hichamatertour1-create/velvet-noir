@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface ToastProps extends React.ComponentPropsWithoutRef<"div"> {
+interface ToastProps extends Omit<React.ComponentPropsWithoutRef<"div">, "title"> {
   id: string;
   title?: React.ReactNode;
   description?: React.ReactNode;
@@ -20,7 +20,7 @@ const ToastProvider = React.createContext<{
 } | null>(null);
 
 const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
-  ({ className, variant = "default", ...props }, ref) => {
+  ({ className, variant = "default", title, description, action, id, ...props }, ref) => {
     return (
       <div
         ref={ref}
@@ -34,7 +34,13 @@ const Toast = React.forwardRef<HTMLDivElement, ToastProps>(
           className
         )}
         {...props}
-      />
+      >
+        <div className="flex-1">
+          {title ? <div className="font-medium text-pearl">{title}</div> : null}
+          {description ? <div className="text-sm text-pearl-muted">{description}</div> : null}
+        </div>
+        {action}
+      </div>
     );
   }
 );

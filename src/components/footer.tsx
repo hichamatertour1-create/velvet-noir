@@ -1,6 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Instagram, Twitter, Facebook, Pinterest, Youtube, Mail, Truck, Shield, RotateCcw, Headphones } from "lucide-react";
+import { Instagram, Twitter, Facebook, Youtube, Mail, Truck, Shield, RotateCcw, Headphones } from "lucide-react";
 
 const FOOTER_LINKS = {
   shop: [
@@ -42,7 +44,6 @@ const SOCIAL_LINKS = [
   { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
   { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
   { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-  { icon: Pinterest, href: "https://pinterest.com", label: "Pinterest" },
   { icon: Youtube, href: "https://youtube.com", label: "YouTube" },
 ];
 

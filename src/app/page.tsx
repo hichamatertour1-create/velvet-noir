@@ -1,15 +1,11 @@
-import { Metadata } from "next";
+﻿"use client";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Truck, Shield, RotateCcw, Headphones } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { products, featuredProducts, newArrivals, categories } from "@/lib/products";
 import { formatPrice } from "@/lib/utils";
-
-export const metadata: Metadata = {
-  title: "Luxury Women's Fashion",
-  description: "Discover timeless elegance at VELVET NOIR. Luxury women's fashion crafted with precision. Dresses, tops, outerwear, accessories & more.",
-};
 
 const HERO_STATS = [
   { value: "2024", label: "Established" },
@@ -89,7 +85,6 @@ export default function HomePage() {
                   src={featuredProducts[0].images[0]}
                   alt={featuredProducts[0].name}
                   className="w-full h-full object-cover"
-                  priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent" />
               </motion.div>
@@ -99,9 +94,8 @@ export default function HomePage() {
                 className="absolute -bottom-6 -left-6 lg:-left-10 bg-midnight/90 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
+                transition={{ delay: 0.7, duration: 0.3 }}
                 whileHover={{ y: -4, boxShadow: "0 40px 80px -20px rgba(201,123,141,0.2)" }}
-                transition={{ duration: 0.3 }}
               >
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-xl bg-velvet/10 flex items-center justify-center">
@@ -118,9 +112,8 @@ export default function HomePage() {
                 className="absolute -top-6 -right-6 lg:-right-10 bg-midnight/90 backdrop-blur-xl border border-border/50 rounded-2xl p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
+                transition={{ delay: 0.8, duration: 0.3 }}
                 whileHover={{ y: -4, boxShadow: "0 40px 80px -20px rgba(232,213,183,0.15)" }}
-                transition={{ duration: 0.3 }}
               >
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-xl bg-champagne/10 flex items-center justify-center">
@@ -251,7 +244,7 @@ export default function HomePage() {
                 Every piece in our collection begins with a single question: how does it feel to wear? We believe luxury is not in the label, but in the drape of silk against skin, the weight of cashmere on shoulders, the confidence of a perfect fit.
               </motion.p>
               <motion.p className="text-pearl-muted leading-relaxed mb-8">
-                From the ateliers of Italy to the workshops of Portugal, we partner with artisans who share our obsession with detail. Each garment passes through expert hands — cut, stitched, finished — before it reaches yours.
+                From the ateliers of Italy to the workshops of Portugal, we partner with artisans who share our obsession with detail. Each garment passes through expert hands â€” cut, stitched, finished â€” before it reaches yours.
               </motion.p>
               <motion.div className="flex flex-wrap gap-4">
                 <Link href="/about" className="btn btn--outline">
@@ -277,10 +270,10 @@ export default function HomePage() {
                 <p className="eyebrow eyebrow--accent mb-2">Sustainability</p>
                 <h3 className="font-medium text-pearl mb-3">Conscious Luxury</h3>
                 <ul className="space-y-2 text-sm text-pearl-muted">
-                  <li className="flex items-center gap-2">✓ Organic & recycled fabrics</li>
-                  <li className="flex items-center gap-2">✓ Carbon-neutral shipping</li>
-                  <li className="flex items-center gap-2">✓ Ethical manufacturing</li>
-                  <li className="flex items-center gap-2">✓ Circular design principles</li>
+                  <li className="flex items-center gap-2">âœ“ Organic & recycled fabrics</li>
+                  <li className="flex items-center gap-2">âœ“ Carbon-neutral shipping</li>
+                  <li className="flex items-center gap-2">âœ“ Ethical manufacturing</li>
+                  <li className="flex items-center gap-2">âœ“ Circular design principles</li>
                 </ul>
               </motion.div>
             </div>
@@ -354,7 +347,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                   <div className="w-full flex items-center justify-between">
                     <span className="text-sm font-medium text-pearl">@velvetnoir</span>
-                    <span className="text-xs text-pearl-muted/70">Shop this look →</span>
+                    <span className="text-xs text-pearl-muted/70">Shop this look â†’</span>
                   </div>
                 </div>
               </motion.article>

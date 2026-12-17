@@ -12,6 +12,7 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 const almarai = Almarai({ subsets: ["arabic"], weight: ["300", "400", "700"], variable: "--font-almarai" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://velvet-noir-five.vercel.app"),
   title: {
     default: "VELVET NOIR | Luxury Women's Fashion",
     template: "%s | VELVET NOIR",
@@ -44,9 +45,6 @@ export const metadata: Metadata = {
     description: "Discover timeless elegance at VELVET NOIR. Luxury women's fashion crafted with precision.",
     images: ["/og-image.jpg"],
   },
-  verification: {
-    google: "google-site-verification-code",
-  },
 };
 
 export const viewport: Viewport = {
@@ -55,6 +53,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
 };
+
+export const dynamic = "force-dynamic";
 
 export default function RootLayout({
   children,
@@ -65,12 +65,6 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-      </head>
       <body className="font-sans antialiased">
         <Providers>
           <Header />
